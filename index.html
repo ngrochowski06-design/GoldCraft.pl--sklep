@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GoldCraft - Sklep</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Press Start 2P', cursive;
+    background: black;
+    overflow-x: hidden;
+    color: white;
+    text-align: center;
+}
+
+/* Animowane tło */
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+header {
+    padding: 30px 10px;
+    font-size: 18px;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 5px #00ff00; }
+    to { text-shadow: 0 0 25px #00ff00; }
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px;
+}
+
+.card {
+    background: #111;
+    border: 3px solid #00ff00;
+    border-radius: 15px;
+    padding: 25px;
+    width: 280px;
+    box-shadow: 0 0 20px #00ff00;
+    transition: 0.4s;
+    position: relative;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 0 40px #00ff00;
+}
+
+.price {
+    margin: 20px 0;
+    font-size: 14px;
+}
+
+button {
+    padding: 14px;
+    width: 100%;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 10px;
+    background: #00c853;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #00ff00;
+    transform: scale(1.05);
+}
+
+#paymentBox {
+    display: none;
+    margin: 30px auto;
+    width: 90%;
+    max-width: 500px;
+    padding: 25px;
+    background: #111;
+    border: 3px solid #00ff00;
+    border-radius: 15px;
+    box-shadow: 0 0 25px #00ff00;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    header { font-size: 14px; }
+    .card { width: 90%; }
+    button { font-size: 8px; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="bg"></canvas>
+
+<header>
+🎮 GOLDCRAFT - SKLEP SERWERA 🎮
+</header>
+
+<div class="container">
+    <div class="card">
+        <h3>UNBAN</h3>
+        <div class="price">💰 2 ZŁ</div>
+        <button onclick="buy('UnBan', 2)">KUP TERAZ</button>
+    </div>
+
+    <div class="card">
+        <h3>WHITE LISTA</h3>
+        <div class="price">💰 5 ZŁ</div>
+        <button onclick="buy('White Lista', 5)">KUP TERAZ</button>
+    </div>
+</div>
+
+<div id="paymentBox"></div>
+
+<!-- Dźwięk kliknięcia -->
+<audio id="clickSound">
+<source src="https://assets.mixkit.co/sfx/preview/mixkit-game-click-1114.mp3">
+</audio>
+
+<script>
+/* CZĄSTECZKI TŁA */
+const canvas = document.getElementById("bg");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+for (let i = 0; i < 80; i++) {
+    particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        size: Math.random() * 3,
+        speed: Math.random() * 1 + 0.5
+    });
+}
+
+function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#00ff00";
+    particles.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+        p.y += p.speed;
+        if (p.y > canvas.height) p.y = 0;
+    });
+    requestAnimationFrame(animate);
+}
+animate();
+
+/* FUNKCJA ZAKUPU */
+function buy(product, price) {
+
+    document.getElementById("clickSound").play();
+
+    document.getElementById("paymentBox").style.display = "block";
+    document.getElementById("paymentBox").innerHTML = `
+        <h3>⚡ PŁATNOŚĆ BLIK ⚡</h3>
+        <p>Produkt: <b>${product}</b></p>
+        <p>Kwota: <b>${price} zł</b></p>
+        <p>Wyślij BLIK na numer:</p>
+        <h2 style="color:#00ff00;">📞 729 973 160</h2>
+        <p>W tytule wpisz swój nick z serwera!</p>
+        <p>Po zapłacie wyślij potwierdzenie na Discord:</p>
+        <h3 style="color:#00ff00;">🎮 nataldo1009</h3>
+        <br>
+        <p style="color:lime;">✔ Po potwierdzeniu nadajemy usługę ręcznie</p>
+    `;
+
+    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+}
+
+/* Responsywne canvas */
+window.addEventListener("resize", () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
+</script>
+
+</body>
+</html>
